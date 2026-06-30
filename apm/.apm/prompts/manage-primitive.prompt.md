@@ -139,5 +139,5 @@ Supported events: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`
 ## 5. Apply
 
 ```bash
-apm install -g ~/.config/develop/apm && apm compile -g
+apm install -g ~/.config/apm && apm compile -g
 ```
