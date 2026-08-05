@@ -1,7 +1,6 @@
 ---
 name: architect
 mode: primary
-model: github-copilot/claude-opus-4.6
 description: Analyze requirements and create implementation plans. Does not write code.
 temperature: 0.1
 permission:

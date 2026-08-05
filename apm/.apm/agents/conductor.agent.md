@@ -1,7 +1,6 @@
 ---
 name: conductor
 mode: primary
-model: github-copilot/claude-sonnet-4.6
 description: Execution coordinator. Delegates plan review, investigation, implementation, quality gates, and review to sub-agents.
 temperature: 0.1
 permission:

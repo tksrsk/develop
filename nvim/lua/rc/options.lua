@@ -19,6 +19,7 @@ vim.opt.list = true
 vim.opt.listchars = { tab = '»-', trail = '-', eol = '↲', extends = '»', precedes = '«', nbsp = '%' }
 vim.opt.mousemoveevent = true
 vim.opt.number = true
+vim.opt.packlockfile = '/root/.cache/nvim/nvim-pack-lock.json'
 vim.opt.sessionoptions:append({ 'winpos', 'localoptions' })
 vim.opt.shiftwidth = 4
 vim.opt.signcolumn = 'auto:3'
