@@ -1,19 +1,25 @@
 #!/bin/sh
 
-docker build --platform=linux/amd64 --force-rm -t develop ~/.config/develop
+set -e
+
+script=$(realpath "$0")
+repo=$(dirname "$(dirname "$script")")
+host_home=${HOST_ROOT:-$HOME}
+
+docker build --force-rm -t develop - < "$repo/Dockerfile"
 docker run \
     -d \
     --network host \
-    -e HOST_ROOT=$HOME \
-    -w $PWD \
-    -v $HOME:$HOME \
-    -v $HOME/.ssh:/root/.ssh \
-    -v $HOME/.gitconfig:/root/.gitconfig \
-    -v $HOME/.config/develop/resources:/resources \
-    -v $HOME/.config/develop/gitconfig:/etc/gitconfig \
-    -v $HOME/.config/develop/apm:/root/.config/apm \
-    -v $HOME/.config/develop/nvim:/root/.config/nvim \
-    -v $HOME/.config/develop/bin/xdg-open:/usr/local/bin/xdg-open \
+    -e "HOST_ROOT=$host_home" \
+    -w "$PWD" \
+    -v "$host_home:$host_home" \
+    -v "$host_home/.ssh:/root/.ssh" \
+    -v "$host_home/.gitconfig:/root/.gitconfig" \
+    -v "$repo/resources:/resources" \
+    -v "$repo/gitconfig:/etc/gitconfig" \
+    -v "$repo/apm:/root/.config/apm" \
+    -v "$repo/nvim:/root/.config/nvim" \
+    -v "$repo/bin/xdg-open:/usr/local/bin/xdg-open" \
     -v nvim:/root/.local/share/nvim/ \
     -v project:/project \
     -v /var/run/docker.sock:/var/run/docker.sock \

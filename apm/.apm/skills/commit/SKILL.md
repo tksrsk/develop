@@ -1,6 +1,6 @@
 ---
-description: Generate a commit message from staged changes following the repository's conventions
-allowed-tools: [Bash, Read]
+name: commit
+description: Draft a Git commit message for staged changes using repository conventions and commit only after approval.
 ---
 
 # Generate Commit Message
@@ -15,7 +15,7 @@ Follow these steps:
    - Follows the format/conventions observed in step 1
    - Accurately summarizes the staged changes from step 2
 
-4. Present the proposed commit message using the `ask-user` tool and wait for feedback.
+4. Present the proposed commit message in chat and wait for feedback.
 
 5. If the user requests changes, revise the message and present again (repeat from step 3).
 

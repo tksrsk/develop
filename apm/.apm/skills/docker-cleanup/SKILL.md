@@ -1,12 +1,6 @@
 ---
-description: >
-  Interactive Docker resource cleanup. Lists all containers and
-  orphaned images, asks the user which to remove, then prunes
-  unused networks and volumes.
-input: false
-allowed-tools:
-  - ask-user
-  - bash
+name: docker-cleanup
+description: Interactively clean up Docker containers, unused images, networks and volumes when the user requests Docker cleanup.
 ---
 
 # Docker Cleanup
@@ -41,11 +35,9 @@ If the user selects any, remove with `docker image prune -a -f` (for unused) or 
 
 ## 3. Prune networks & volumes
 
-Run:
+Ask separately before each operation. Run only the approved commands.
 
-```
-docker network prune -f
-docker volume prune -f
-```
+- Unused networks — `docker network prune -f`
+- Unused anonymous volumes — `docker volume prune -f`
 
 Report reclaimed space.

@@ -1,6 +1,6 @@
 ---
-description: Manage primitives (instruction, prompt, agent, skill, hook) in the shared APM package — add, edit, or delete
-allowed-tools: [Bash, Read, Write]
+name: manage-primitive
+description: Add, edit or remove instructions, agents, skills and hooks in the shared develop APM package.
 ---
 
 # Manage primitives in the APM package
@@ -16,7 +16,7 @@ If editing or deleting, identify the target file by listing existing primitives 
 
 ## 2. Gather requirements
 
-Ask the user (using `ask-user` tool if available):
+Ask the user:
 - **Name**: identifier for the primitive (kebab-case)
 - **Purpose**: what it should do / what to change
 
@@ -27,32 +27,15 @@ Choose the appropriate primitive type based on the use case:
 | Type | When to use | Deploy path |
 |------|-------------|-------------|
 | **instruction** | Always-active rules, coding standards, architecture policies | `.apm/instructions/<name>.md` |
-| **prompt** | User-invoked task templates (e.g. "commit", "deploy", "format") | `.apm/prompts/<name>.prompt.md` |
 | **agent** | Specialized persona with defined role, tools, and delegation rules | `.apm/agents/<name>.agent.md` |
-| **skill** | Context-triggered knowledge/procedures the agent uses automatically | `.apm/skills/<name>/SKILL.md` |
+| **skill** | Reusable procedures invoked by name or selected by context | `.apm/skills/<name>/SKILL.md` |
 | **hook** | Event-driven automation triggered before/after agent actions | `.apm/hooks/<name>.json` |
 
-### Notes on prompt
-
-A single `.apm/prompts/<name>.prompt.md` file is deployed as:
-- **Copilot**: prompt (`.github/prompts/`)
-- **Claude Code / Cursor / OpenCode / Gemini / Windsurf**: command (slash-command)
-- **Kiro / Codex**: not supported (silently skipped)
-
-There is no separate `.apm/commands/` directory — prompts and commands share the same source file.
-
-### Selection priority
-
-When a use case could fit multiple types, prefer in this order:
-1. **skill** — highest cross-tool compatibility; use when the agent can decide when to apply it
-2. **prompt** — when the user must explicitly invoke it and it requires structured steps
-3. **instruction** — when it must always be in context regardless of task
-4. **agent** — when a distinct persona/role with specific permissions is needed
-5. **hook** — when it must trigger automatically on a lifecycle event
+Use a skill for shared tasks, including explicitly invoked commands. APM does not deploy prompts to Codex.
 
 ## 4. Create or edit files
 
-The APM package is at `~/.config/apm`.
+Edit `apm/` in the develop repository, mounted at `~/.config/apm` in the container. Confirm the target before deleting files.
 
 ### instruction → `.apm/instructions/<name>.md`
 
@@ -64,21 +47,6 @@ inclusion: always  # or fileMatch with globs
 ---
 
 <Rules and guidelines in markdown>
-```
-
-### prompt → `.apm/prompts/<name>.prompt.md`
-
-Deployed as prompt (Copilot) or command/slash-command (Claude, Cursor, etc.).
-
-```markdown
----
-description: <what this prompt does>
-allowed-tools: [<tools needed>]
----
-
-# <Title>
-
-<Step-by-step instructions for the agent>
 ```
 
 ### agent → `.apm/agents/<name>.agent.md`
@@ -139,5 +107,5 @@ Supported events: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`
 ## 5. Apply
 
 ```bash
-apm install -g ~/.config/apm && apm compile -g
+apm install -g --target kiro,codex,claude ~/.config/apm && apm compile -g
 ```
