@@ -13,9 +13,6 @@ vim.pack.add({
     'https://github.com/vuki656/package-info.nvim',
     'https://github.com/MunifTanjim/nui.nvim',
 
-    -- rest client
-    'https://github.com/mistweaverco/kulala.nvim',
-
     -- ui
     'https://github.com/navarasu/onedark.nvim',
     'https://github.com/NvChad/nvim-colorizer.lua',
@@ -85,7 +82,6 @@ vim.pack.add({
 
 require('plugin_settings.edit-support')
 require('plugin_settings.workspace')
-require('plugin_settings.rest-client')
 require('plugin_settings.ui')
 require('plugin_settings.statusline')
 require('plugin_settings.movement')

@@ -38,7 +38,7 @@ require('hlslens').setup()
 require('markview').setup({
     preview = {
         map_gx = false,
-        filetypes = { 'markdown', 'html.kulala_ui' },
+        filetypes = { 'markdown' },
         ignore_buftypes = {},
         icon_provider = 'devicons',
     },

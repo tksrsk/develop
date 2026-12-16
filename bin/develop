@@ -1,6 +1,6 @@
 #!/bin/sh
 
-docker build --force-rm -t develop ~/.config/develop
+docker build --platform=linux/amd64 --force-rm -t develop ~/.config/develop
 docker run \
     -d \
     --network host \

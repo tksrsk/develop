@@ -10,7 +10,6 @@ require('lualine').setup({
         'quickfix',
         'toggleterm',
         'mason',
-        'kulala',
     },
     sections = {
         lualine_c = { 'filename', 'lsp_status' }

@@ -52,7 +52,7 @@ When a use case could fit multiple types, prefer in this order:
 
 ## 4. Create or edit files
 
-The APM package is at `~/.config/develop/apm`.
+The APM package is at `~/.config/apm`.
 
 ### instruction → `.apm/instructions/<name>.md`
 
