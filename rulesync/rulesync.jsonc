@@ -1,0 +1,10 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  // Deploy to the user scope (~/.claude, ~/.codex, ~/.kiro, ~/.agents).
+  "global": true,
+  // Default harnesses. Override per environment in rulesync.local.jsonc (not committed).
+  "targets": ["claudecode", "codexcli", "kiro-cli"],
+  "features": ["subagents", "skills", "commands"],
+  // User-scope directories also hold files from other tools; never sweep them.
+  "delete": false
+}

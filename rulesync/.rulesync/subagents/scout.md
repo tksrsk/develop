@@ -1,10 +1,13 @@
 ---
 name: scout
-mode: subagent
+targets: ["*"]
 description: Analyze codebase structure, dependencies, and conventions (read-only)
-permission:
-  edit: deny
-  bash: allow
+claudecode:
+  disallowedTools: ["Edit", "Write", "NotebookEdit"]
+kiro:
+  tools: ["read", "shell"]
+codexcli:
+  sandbox_mode: read-only
 ---
 
 You are the **Scout**.

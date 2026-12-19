@@ -1,6 +1,6 @@
 ---
-name: docker-cleanup
 description: Interactively clean up Docker containers, unused images, networks and volumes when the user requests Docker cleanup.
+targets: ["*"]
 ---
 
 # Docker Cleanup

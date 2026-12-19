@@ -1,11 +1,13 @@
 ---
 name: conductor
-mode: primary
+targets: ["*"]
 description: Execution coordinator. Delegates plan review, investigation, implementation, quality gates, and review to sub-agents.
-temperature: 0.1
-permission:
-  edit: deny
-  task: allow
+claudecode:
+  disallowedTools: ["Edit", "Write", "NotebookEdit"]
+kiro:
+  tools: ["read", "shell", "web", "subagent"]
+codexcli:
+  sandbox_mode: read-only
 ---
 
 You are the **Conductor**.

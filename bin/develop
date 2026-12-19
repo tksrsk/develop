@@ -17,7 +17,7 @@ docker run \
     -v "$host_home/.gitconfig:/root/.gitconfig" \
     -v "$repo/resources:/resources" \
     -v "$repo/gitconfig:/etc/gitconfig" \
-    -v "$repo/apm:/root/.config/apm" \
+    -v "$repo/rulesync:/root/.config/rulesync" \
     -v "$repo/nvim:/root/.config/nvim" \
     -v "$repo/bin/xdg-open:/usr/local/bin/xdg-open" \
     -v nvim:/root/.local/share/nvim/ \

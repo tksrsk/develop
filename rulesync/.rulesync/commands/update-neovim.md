@@ -1,7 +1,6 @@
 ---
-name: update-neovim
 description: Update the Neovim editor to the latest nightly build in the develop container when asked to update Neovim or nvim. Excludes plugin and configuration updates.
-license: MIT
+targets: ["*"]
 ---
 
 ## What I do

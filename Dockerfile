@@ -20,7 +20,7 @@ ENV PATH="/root/.local/share/mise/shims:${PATH}"
 RUN curl -fsSL https://mise.run -o /tmp/install-mise && \
     MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/install-mise && \
     mise use -g node@22 zig@0.14.1 neovim@nightly python@3.12 uv@latest ruby@3.3 go@1 perl@5 dotnet@10 awscli@2 aws-sam@latest && \
-    npm install -g neovim tree-sitter-cli && \
+    npm install -g neovim tree-sitter-cli rulesync && \
     mise reshim
 
 ARG TARGETARCH
@@ -30,10 +30,7 @@ RUN curl -fsSL "https://s3.amazonaws.com/session-manager-downloads/plugin/latest
 RUN curl -fsSL "https://amazon-ecs-cli.s3.amazonaws.com/ecs-cli-linux-${TARGETARCH}-latest" -o /usr/local/bin/ecs-cli && \
     chmod +x /usr/local/bin/ecs-cli
 
-RUN curl -fsSL https://aka.ms/apm-unix -o /tmp/install-apm && \
-    sh /tmp/install-apm --prefix /usr/local
-
-RUN nvim --version && node --version && zig version && tree-sitter --version && \
+RUN nvim --version && node --version && zig version && tree-sitter --version && rulesync --version && \
     docker compose version && docker buildx version && aws --version && \
     sam --version && ecs-cli --version && session-manager-plugin --version && \
     perl -v && dotnet --version && go version && ruby --version && python3 --version && uv --version

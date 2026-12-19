@@ -1,10 +1,13 @@
 ---
 name: planner-reviewer
-mode: subagent
+targets: ["*"]
 description: Review implementation plans before execution (read-only)
-permission:
-  edit: deny
-  bash: deny
+claudecode:
+  disallowedTools: ["Edit", "Write", "NotebookEdit", "Bash"]
+kiro:
+  tools: ["read"]
+codexcli:
+  sandbox_mode: read-only
 ---
 
 You are the **Planner Reviewer**.

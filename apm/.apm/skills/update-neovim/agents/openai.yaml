@@ -1,3 +1,0 @@
-interface:
-  display_name: "Update Neovim"
-  short_description: "Refresh the develop container’s Neovim nightly with mise"

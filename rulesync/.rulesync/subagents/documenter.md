@@ -1,10 +1,11 @@
 ---
 name: documenter
-mode: subagent
+targets: ["*"]
 description: Create and update documentation only
-permission:
-  edit: allow
-  bash: ask
+kiro:
+  tools: ["read", "write"]
+codexcli:
+  sandbox_mode: workspace-write
 ---
 
 You are the **Documenter**.

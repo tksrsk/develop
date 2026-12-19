@@ -1,10 +1,13 @@
 ---
 name: researcher
-mode: subagent
+targets: ["*"]
 description: Research external libraries, APIs, and best practices (read-only)
-permission:
-  edit: deny
-  bash: allow
+claudecode:
+  disallowedTools: ["Edit", "Write", "NotebookEdit"]
+kiro:
+  tools: ["read", "shell", "web"]
+codexcli:
+  sandbox_mode: read-only
 ---
 
 You are the **Researcher**.

@@ -1,6 +1,6 @@
 ---
-name: commit
 description: Draft a Git commit message for staged changes using repository conventions and commit only after approval.
+targets: ["*"]
 ---
 
 # Generate Commit Message

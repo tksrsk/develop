@@ -1,10 +1,11 @@
 ---
 name: builder
-mode: subagent
+targets: ["*"]
 description: Implement code according to the plan
-permission:
-  edit: allow
-  bash: allow
+kiro:
+  tools: ["read", "write", "shell", "web"]
+codexcli:
+  sandbox_mode: workspace-write
 ---
 
 You are the **Builder**.

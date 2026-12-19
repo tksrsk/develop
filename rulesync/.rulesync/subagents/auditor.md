@@ -1,10 +1,13 @@
 ---
 name: auditor
-mode: subagent
+targets: ["*"]
 description: Define quality requirements and review implementation quality (read-only)
-permission:
-  edit: deny
-  bash: allow
+claudecode:
+  disallowedTools: ["Edit", "Write", "NotebookEdit"]
+kiro:
+  tools: ["read", "shell"]
+codexcli:
+  sandbox_mode: read-only
 ---
 
 You are the **Auditor**.
